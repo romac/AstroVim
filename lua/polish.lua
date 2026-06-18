@@ -10,7 +10,6 @@ vim.filetype.add {
   extension = {
     qnt = "quint",
     wit = "wit",
-    eff = "effed",
     log = "tracing",
     tracing = "tracing",
     cairo = "cairo",
@@ -29,13 +28,6 @@ vim.filetype.add {
 local function register_custom_parsers()
   local parsers = require "nvim-treesitter.parsers"
 
-  parsers.effed = {
-    install_info = {
-      path = vim.fn.expand "~/Code/effed/tree-sitter-effed",
-      files = { "src/parser.c" },
-    },
-  }
-
   parsers.quint = {
     install_info = {
       path = vim.fn.expand "~/Code/tree-sitter-quint",
@@ -50,7 +42,6 @@ vim.api.nvim_create_autocmd("User", {
   callback = register_custom_parsers,
 })
 
-vim.treesitter.language.register("effed", "effed")
 vim.treesitter.language.register("quint", "quint")
 
 -- -- Setup parser for tracing log files

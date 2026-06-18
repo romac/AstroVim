@@ -51,7 +51,6 @@ return {
     },
     -- enable servers that you already have installed without mason
     servers = {
-      "effed",
       "fish_lsp",
       "gleam",
       -- "pyrefly",
@@ -64,21 +63,6 @@ return {
     ---@diagnostic disable: missing-fields
     config = {
       clangd = { capabilities = { offsetEncoding = "utf-8" } },
-
-      effed = {
-        cmd = { "java", "-jar", "/Users/romac/Code/effed/out/assembly.dest/out.jar", "lsp" },
-        -- cmd = { "/Users/romac/Code/effed/out/nativeImage.dest/native-executable", "lsp" },
-        -- cmd = {
-        --   "java",
-        --   "-agentlib:native-image-agent=config-merge-dir=/tmp/graalvm",
-        --   "-jar",
-        --   "/Users/romac/Code/effed/out/assembly.dest/out.jar",
-        --   "lsp",
-        -- },
-        filetypes = { "effed" },
-        root_dir = root_pattern "package.eff",
-        single_file_support = true,
-      },
 
       quint = {
         cmd = { "quint-language-server", "--stdio" },
