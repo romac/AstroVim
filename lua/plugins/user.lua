@@ -107,7 +107,7 @@ return {
 
   -- Claude On Demand
   {
-    dir = "~/Code/clod.nvim",
+    dir = "~/Code/clod-nvim",
     dependencies = { "romac/claude-agent-sdk-lua" },
     cmd = { "Clod", "ClodCancel" },
     keys = {
