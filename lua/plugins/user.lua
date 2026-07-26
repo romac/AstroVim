@@ -58,7 +58,14 @@ return {
   {
     "cormacrelf/dark-notify",
     event = "ColorScheme",
-    config = function() require("dark_notify").run() end,
+    config = function()
+      require("dark_notify").run {
+        schemes = {
+          dark = "tokyonight-night",
+          light = "rose-pine-dawn",
+        },
+      }
+    end,
   },
 
   {

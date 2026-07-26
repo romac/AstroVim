@@ -15,7 +15,7 @@ require("lazy").setup({
   { import = "plugins" },
 } --[[@as LazySpec]], {
   -- Configure any other `lazy.nvim` configuration options here
-  install = { colorscheme = { "catppuccin-nvim" } },
+  install = { colorscheme = { "tokyonight-night", "rose-pine-dawn" } },
   ui = { backdrop = 100 },
   performance = {
     rtp = {
