@@ -1,10 +1,29 @@
-# AstroNvim Template
+# Neovim configuration
 
-**NOTE:** This is for AstroNvim v5+
+My personal [AstroNvim](https://github.com/AstroNvim/AstroNvim) v6 configuration, managed with [lazy.nvim](https://github.com/folke/lazy.nvim). It is tuned for polyglot development, with an emphasis on language-aware navigation, formatting, diagnostics, and a small set of focused editing workflows.
 
-A template for getting started with [AstroNvim](https://github.com/AstroNvim/AstroNvim)
+## Highlights
 
-## 🛠️ Installation
+- Language packs for Lua, Nix, Rust, Scala, Swift, and TypeScript, plus custom support for Effed, Quint, Rhai, TLA+, WebIDL, and other formats.
+- LSP features including code lenses, inlay hints, semantic tokens, format-on-save, tailored Rust Analyzer settings, and an extended set of Metals commands.
+- Treesitter-based highlighting and navigation, Blink completion with LuaSnip, Copilot suggestions, and Mason-managed development tools.
+- Catppuccin Mocha and Rosé Pine Dawn themes selected to match the system appearance, with dedicated Neovide and WezTerm integration.
+- Focused editing tools for search and replace, alignment, TODO comments, ANSI-colored logs, Zen mode, GitHub navigation, and local AI-assisted workflows.
+
+## Layout
+
+- `init.lua` bootstraps lazy.nvim and loads the configuration.
+- `lua/lazy_setup.lua` configures AstroNvim and plugin loading.
+- `lua/community.lua` selects AstroCommunity modules and language packs.
+- `lua/plugins/` contains plugin, LSP, formatter, Treesitter, UI, and keymap customizations.
+- `lua/polish.lua` holds filetype detection, custom parser registration, terminal integration, and final editor tweaks.
+- `lua/neovide.lua` contains Neovide-specific appearance and macOS keybindings.
+
+The leader key is <kbd>Space</kbd> and the local leader is <kbd>,</kbd>. Use `:Lazy` to inspect or update plugins, `:Mason` to manage external tools, and AstroNvim's built-in which-key menus to discover mappings.
+
+This is a personal configuration rather than a portable distribution. Some integrations expect local checkouts under `~/Code`, notably the Effed and Clod Neovim plugins and the Quint Treesitter grammar.
+
+## Installation
 
 #### Make a backup of your current nvim and shared folder
 
@@ -15,16 +34,10 @@ mv ~/.local/state/nvim ~/.local/state/nvim.bak
 mv ~/.cache/nvim ~/.cache/nvim.bak
 ```
 
-#### Create a new user repository from this template
-
-Press the "Use this template" button above to create a new repository to store your user configuration.
-
-You can also just clone this repository directly if you do not want to track your user configuration in GitHub.
-
 #### Clone the repository
 
 ```shell
-git clone https://github.com/<your_user>/<your_repository> ~/.config/nvim
+git clone git@github.com:romac/AstroVim.git ~/.config/nvim
 ```
 
 #### Start Neovim
@@ -32,3 +45,5 @@ git clone https://github.com/<your_user>/<your_repository> ~/.config/nvim
 ```shell
 nvim
 ```
+
+lazy.nvim will install the configured plugins on first launch.
