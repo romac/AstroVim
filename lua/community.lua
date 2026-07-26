@@ -7,14 +7,16 @@ return {
   "AstroNvim/astrocommunity",
 
   -- Themes
-  { import = "astrocommunity.colorscheme.tokyonight-nvim" },
+  { import = "astrocommunity.colorscheme.catppuccin" },
   { import = "astrocommunity.colorscheme.rose-pine" },
   {
-    "folke/tokyonight.nvim",
+    "catppuccin",
     opts = {
-      styles = {
-        comments = { italic = false },
-        keywords = { italic = false },
+      no_italic = true,
+      color_overrides = {
+        mocha = {
+          base = "#1a1b26",
+        },
       },
     },
   },

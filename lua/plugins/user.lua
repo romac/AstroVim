@@ -61,7 +61,7 @@ return {
     config = function()
       require("dark_notify").run {
         schemes = {
-          dark = "tokyonight-night",
+          dark = "catppuccin-mocha",
           light = "rose-pine-dawn",
         },
       }
