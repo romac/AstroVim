@@ -10,6 +10,19 @@ return {
   },
 
   {
+    "flix/nvim",
+    name = "flix.nvim",
+    ft = "flix",
+    config = function()
+      require("flix").setup {
+        jar = "/opt/homebrew/opt/flix/libexec/flix.jar",
+        root_markers = { "flix.toml", ".git" },
+      }
+      vim.lsp.enable "flix"
+    end,
+  },
+
+  {
     "rhaiscript/vim-rhai",
     ft = "rhai",
   },
