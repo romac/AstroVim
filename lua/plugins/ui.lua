@@ -8,6 +8,10 @@ return {
       highlights = {
         init = {
           LspInlayHint = { bg = "NONE" },
+          MinuetVirtualText = { fg = "#777A9E", bg = "NONE", italic = false },
+        },
+        ["rose-pine"] = {
+          MinuetVirtualText = { fg = "#686B8C", bg = "NONE", italic = false },
         },
       },
       icons = {

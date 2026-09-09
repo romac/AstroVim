@@ -11,7 +11,6 @@ return {
   { import = "astrocommunity.pack.scala" },
   { import = "astrocommunity.pack.swift" },
   { import = "astrocommunity.pack.typescript" },
-  { import = "astrocommunity.completion.copilot-lua-cmp" },
   { import = "astrocommunity.syntax.vim-easy-align" },
   { import = "astrocommunity.search.grug-far-nvim" },
   { import = "astrocommunity.editing-support.true-zen-nvim" },

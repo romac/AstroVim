@@ -7,7 +7,7 @@ My personal [AstroNvim](https://github.com/AstroNvim/AstroNvim) v6 configuration
 - Language packs for Lua, Nix, Rust, Scala, Swift, and TypeScript.
 - Custom support for Effed, Quint, Rhai, TLA+, and WebIDL.
 - LSP code lenses, inlay hints, semantic tokens, format-on-save, Rust Analyzer settings, and Metals commands.
-- Treesitter highlighting and navigation, Blink completion with LuaSnip, Copilot suggestions, and Mason-managed tools.
+- Treesitter highlighting and navigation, Blink completion with LuaSnip, Minuet/Codestral suggestions, and Mason-managed tools.
 - Catppuccin Mocha and Rosé Pine Dawn themes that follow the system appearance.
 - Neovide and WezTerm integration.
 - Tools for search and replace, alignment, TODO comments, ANSI logs, Zen mode, GitHub navigation, and local AI workflows.
@@ -58,3 +58,11 @@ nvim
 ```
 
 lazy.nvim will install the configured plugins on first launch.
+
+### AI completions
+
+Enable **Settings → Developer → Integrate with 1Password CLI** in 1Password. Minuet reads `op://API Keys/Codestral/api-key` with `/opt/homebrew/bin/op read` when it first needs the key, then caches the value in memory for the Neovim session. This also works when Neovide starts from the Dock; `CODESTRAL_API_KEY` is not required. Minuet uses the Codestral endpoint at `https://codestral.mistral.ai/v1/fim/completions`.
+
+The first read can wait up to 60 seconds for 1Password authorization. If it fails or you cancel authorization, restart Neovim after resolving access. Restart Neovim after rotating the key to refresh the cached value.
+
+Minuet shows inline suggestions automatically. Press <kbd>Tab</kbd> to accept, <kbd>Ctrl-J</kbd> or <kbd>Ctrl-Down</kbd> to accept one line, and <kbd>Ctrl-E</kbd> to dismiss. <kbd>Ctrl-X</kbd> and <kbd>Ctrl-Z</kbd> request or cycle suggestions. Blink retains its normal key behavior when no inline suggestion is visible.
