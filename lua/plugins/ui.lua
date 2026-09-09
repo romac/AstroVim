@@ -7,7 +7,7 @@ return {
       colorscheme = "catppuccin-mocha",
       highlights = {
         init = {
-          LspInlayHint = { bg = "NONE" },
+          LspInlayHint = { fg = "#606060", bg = "NONE" },
           MinuetVirtualText = { fg = "#777A9E", bg = "NONE", italic = false },
         },
         ["rose-pine"] = {
