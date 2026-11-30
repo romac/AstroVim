@@ -32,8 +32,10 @@ return {
     filetypes = {
       extension = {
         ktn = "kitten",
+        pbxproj = "json",
         qnt = "quint",
         udl = "webidl",
+        xcproj = "json",
       },
     },
     options = {
