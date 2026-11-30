@@ -1,6 +1,15 @@
 ---@type LazySpec
 return {
   {
+    "Julian/lean.nvim",
+    event = { "BufReadPre *.lean", "BufNewFile *.lean" },
+    init = function()
+      -- Enable Lean's buffer-local proof and infoview mappings.
+      vim.g.lean_config = { mappings = true }
+    end,
+  },
+
+  {
     dir = "~/Code/effed/editors/neovim",
     name = "effed.nvim",
     lazy = false,
