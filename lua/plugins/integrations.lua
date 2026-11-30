@@ -27,11 +27,15 @@ return {
   },
   {
     dir = "~/Code/clod-nvim",
-    dependencies = { "romac/claude-agent-sdk-lua" },
-    cmd = { "Clod", "ClodCancel" },
+    cmd = { "Clod", "ClodAccept", "ClodReject", "ClodCancel" },
     keys = {
-      { "<Leader>ai", mode = { "n", "v" }, desc = "Clod: Summon" },
+      { "<Leader>ai", mode = { "n", "x" }, desc = "Clod: Summon" },
     },
-    opts = {},
+    opts = {
+      pi = {
+        model = "openai/gpt-6-sol",
+        thinking = "medium",
+      },
+    },
   },
 }
