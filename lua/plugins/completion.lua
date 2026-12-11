@@ -57,6 +57,11 @@ return {
   {
     "milanglacier/minuet-ai.nvim",
     main = "minuet",
+    keys = {
+      { "<Leader>md", "<Cmd>Minuet virtualtext disable<CR>", desc = "Disable AI suggestions" },
+      { "<Leader>me", "<Cmd>Minuet virtualtext enable<CR>", desc = "Enable AI suggestions" },
+      { "<Leader>mt", "<Cmd>Minuet virtualtext toggle<CR>", desc = "Toggle AI suggestions" },
+    },
     opts = {
       provider = "codestral",
       n_completions = 1,
@@ -79,6 +84,8 @@ return {
       enable_predicates = {
         -- Preserve the existing exclusion for shell environment files.
         function() return vim.bo.filetype ~= "sh" or not vim.fs.basename(vim.api.nvim_buf_get_name(0)):match "^%.env.*" end,
+        -- Minuet requires a key before it can construct the authorization header.
+        function() return get_codestral_key() ~= nil end,
       },
     },
   },

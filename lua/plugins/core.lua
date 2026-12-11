@@ -57,6 +57,7 @@ return {
     },
     mappings = {
       n = {
+        ["<Leader>m"] = { desc = "Minuet", icon = "♫" },
         ["]b"] = { function() require("astrocore.buffer").nav(vim.v.count1) end, desc = "Next buffer" },
         ["[b"] = { function() require("astrocore.buffer").nav(-vim.v.count1) end, desc = "Previous buffer" },
         ["<Leader>bd"] = {
